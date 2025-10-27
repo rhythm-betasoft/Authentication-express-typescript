@@ -2,7 +2,9 @@ import { Request, Response } from "express";
 import { read, write } from "../utils/fileHandler";
 import { User } from "../models/userModel"
 import jwt from 'jsonwebtoken'
-const JWT_SECRET = process.env.JWT_SECRET || "abcde"
+const ACCESS_SECRET = process.env.ACCESS_SECRET || "abcde"
+const REFRESH_SECRET = process.env.REFRESH_SECRET || "abcde"
+
 class UserController {
   static allUsers(req: Request, res: Response) {
     const users: User[] = read();
@@ -28,7 +30,7 @@ class UserController {
       name,
       email,
       password
-    }
+    } 
     users.push(newUser)
     write(users)
     return res.status(201).json({ message: "User registered successfully", user: newUser });
@@ -49,14 +51,41 @@ class UserController {
       return res.status(401).json({ message: "Invalid password" });
     }
 
-    const token = jwt.sign(
+    const accesstoken = jwt.sign(
       { id: user.id, email: user.email },
-      JWT_SECRET,
-      { expiresIn: "1h" }
+      ACCESS_SECRET,
+      { expiresIn: "1m" }
     )
 
-    return res.status(200).json({ message: "Login successful", token, user });
+    const refreshtoken=jwt.sign(
+      {id:user.id,email:user.email},
+      REFRESH_SECRET,
+      {expiresIn:"1d"}
+    )
+
+    return res.status(200).json({ message: "Login successful", accesstoken,refreshtoken, user });
   }
+  static refresh(req: Request, res: Response) {
+  const { refreshtoken } = req.body;
+
+  if (!refreshtoken) {
+    return res.status(401).json({ message: "No refresh token provided" });
+  }
+
+  try {
+   const decoded = jwt.verify(refreshtoken, REFRESH_SECRET) as { id: number; email: string };
+
+    const newAccessToken = jwt.sign(
+      { id: decoded.id, email: decoded.email },
+      ACCESS_SECRET,
+      { expiresIn: "1m" }
+    );
+
+    return res.status(200).json({ accesstoken: newAccessToken });
+  } catch (err) {
+    return res.status(403).json({ message: "Invalid or expired refresh token" });
+  }
+}
 
 
   static profile(req: Request, res: Response) {
