@@ -57,5 +57,11 @@ class UserController {
 
     return res.status(200).json({ message: "Login successful", token, user });
   }
+
+
+  static profile(req: Request, res: Response) {
+    return res.status(200).json({ message: "Hello" });
+}
+
 }
 export default UserController
