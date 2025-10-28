@@ -37,6 +37,18 @@
         "id": 7,
         "name": "rhythm",
         "email": "rhythmtrehan0011@gmail.com",
-        "password": "12345"
+        "password": "$2b$10$W8.ttVStIuJwCfEx3zgZeuq71p4L.JJAMXt12Sx8TvZetWHHBIfM2"
+    },
+    {
+        "id": 8,
+        "name": "rhythm",
+        "email": "rhythmtrehan001@gmail.com",
+        "password": "$2b$10$KsM26nZ8kOnBP7uomfV4RuXkec0CiP/jj/d9gQNcX6qDrQy0LQdZO"
+    },
+    {
+        "id": 9,
+        "name": "Rhythm Trehan",
+        "email": "rhythm787@gmail.com",
+        "password": "$2b$10$GJX7Qm8ae7o4xz0wJ1OpMefjauYEszE1zrNERvaoF77JeG0dgDKiC"
     }
 ]
